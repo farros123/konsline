@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        font-family: 'Inter', sans-serif;
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: 'Bebas Neue', sans-serif;
+        letter-spacing: 0.02em;
+    }
+    .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Lubang perforasi kiri & kanan pada kartu tiket */
+    .ticket-notch::before,
+    .ticket-notch::after {
+        content: '';
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: #0E0A16;
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .ticket-notch::before {
+        left: -9px;
+    }
+    .ticket-notch::after {
+        right: -9px;
+    }
+}
